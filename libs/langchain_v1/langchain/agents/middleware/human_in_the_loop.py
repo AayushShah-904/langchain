@@ -308,7 +308,7 @@ class HumanInTheLoopMiddleware(AgentMiddleware[StateT, ContextT, ResponseT]):
         if decision["type"] == "approve" and "approve" in allowed_decisions:
             return tool_call, None
         if decision["type"] == "edit" and "edit" in allowed_decisions:
-            edited_action = decision["edited_action"]
+            edited_action = decision.get("edited_action") or decision.get("editedAction")
             return (
                 ToolCall(
                     type="tool_call",
